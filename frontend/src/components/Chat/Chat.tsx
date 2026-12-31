@@ -1,6 +1,10 @@
 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
 import './Chat.css';
 
 interface Message {
@@ -32,12 +36,35 @@ function Chat({ selectedFile }: ChatProps) {
       content: trimmedQuestion,
     };
 
+    
     const assistantMessage: Message = {
-      id: Date.now() + 1,
-      role: 'assistant',
-      content:
-        'This is a sample AI response. Once we integrate the RAG backend, answers will be generated using relevant chunks from your uploaded document.',
+        id: Date.now() + 1,
+        role: 'assistant',
+        content: `## Machine Learning Overview
+
+Machine Learning has **three main types**:
+
+1. **Supervised Learning** — Uses labeled data.
+2. **Unsupervised Learning** — Finds patterns in unlabeled data.
+3. **Reinforcement Learning** — Learns through rewards.
+
+### Example Applications
+
+| Learning Type | Application |
+|---|---|
+| Supervised | Spam Detection |
+| Unsupervised | Customer Segmentation |
+| Reinforcement | Game AI |
+
+### Python Example
+
+\`\`\`python
+model.fit(X_train, y_train)
+\`\`\`
+
+**Note:** This is a sample response for testing Markdown rendering.`,
     };
+
 
     setMessages((previous) => [
       ...previous,
@@ -81,9 +108,15 @@ function Chat({ selectedFile }: ChatProps) {
                 {message.role === 'user' ? 'U' : 'AI'}
               </div>
 
-              <div className="message-content">
-                {message.content}
-              </div>
+            <div className="message-content">
+                {message.role === 'assistant' ? (
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    {message.content}
+                    </ReactMarkdown>
+                ) : (
+                    message.content
+                )}
+            </div>
             </div>
           ))
         )}
