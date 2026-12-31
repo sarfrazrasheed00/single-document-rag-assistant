@@ -3,12 +3,21 @@ import { useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
 import './DocumentUpload.css';
 
+interface DocumentUploadProps {
+  selectedFile: File | null;
+  onFileSelect: (file: File) => void;
+  onFileRemove: () => void;
+}
+
 const acceptedExtensions = ['pdf', 'docx', 'pptx', 'txt', 'md'];
 
-function DocumentUpload() {
+function DocumentUpload({
+  selectedFile,
+  onFileSelect,
+  onFileRemove,
+}: DocumentUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState('');
 
@@ -31,7 +40,7 @@ function DocumentUpload() {
 
   const handleFile = (file: File) => {
     if (validateFile(file)) {
-      setSelectedFile(file);
+        onFileSelect(file);
     }
   };
 
@@ -62,7 +71,7 @@ function DocumentUpload() {
   };
 
   const removeFile = () => {
-    setSelectedFile(null);
+    onFileRemove();
     setError('');
   };
 
