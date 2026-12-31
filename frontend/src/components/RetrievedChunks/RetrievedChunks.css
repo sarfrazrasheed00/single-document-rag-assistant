@@ -1,0 +1,143 @@
+
+.retrieved-chunks {
+  max-width: 1052px;
+  margin: 0 auto 50px;
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #e8edf0;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(16, 32, 51, 0.04);
+}
+
+.chunks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.chunks-header h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+  color: #102033;
+}
+
+.chunks-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.chunks-count {
+  background: #e7f6f3;
+  color: #007f78;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chunks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chunk-card {
+  border: 1px solid #e8edf0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chunk-toggle {
+  width: 100%;
+  background: #f9fbfc;
+  border: none;
+  padding: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chunk-toggle:hover {
+  background: #f0faf8;
+}
+
+.chunk-info,
+.chunk-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chunk-number {
+  font-size: 14px;
+  font-weight: 700;
+  color: #102033;
+}
+
+.chunk-location {
+  background: #edf2f7;
+  color: #526174;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+
+.chunk-score {
+  font-size: 12px;
+  color: #007f78;
+  font-weight: 600;
+}
+
+.chunk-arrow {
+  font-size: 20px;
+  color: #64748b;
+  width: 20px;
+  text-align: center;
+}
+
+.chunk-body {
+  padding: 18px;
+  border-top: 1px solid #e8edf0;
+}
+
+.chunk-body p {
+  margin: 0 0 14px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chunk-body > span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .retrieved-chunks {
+    margin: 0 16px 30px;
+    padding: 18px;
+  }
+
+  .chunks-header h2 {
+    font-size: 18px;
+  }
+
+  .chunk-toggle {
+    padding: 13px;
+  }
+
+  .chunk-info,
+  .chunk-actions {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+}
