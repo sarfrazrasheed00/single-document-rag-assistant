@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Header from './components/Header/Header';
 import DocumentUpload from './components/DocumentUpload/DocumentUpload';
 import DocumentDetails from './components/DocumentDetails/DocumentDetails';
+import Chat from './components/Chat/Chat';
 import './App.css';
 
 function App() {
@@ -21,6 +22,11 @@ function App() {
       {selectedFile && (
         <DocumentDetails file={selectedFile} />
       )}
+
+      <Chat
+        key={`${selectedFile?.name ?? 'none'}-${selectedFile?.lastModified ?? 0}`}
+        selectedFile={selectedFile}
+      />
     </div>
   );
 }
